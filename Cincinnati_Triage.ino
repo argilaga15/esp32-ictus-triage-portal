@@ -156,6 +156,8 @@ const char DIAGNOSTIC_HTML[] PROGMEM = R"rawliteral(
 )rawliteral";
 
 void setup() {
+  // 1. Reduce CPU Frequency to 80MHz (Slashes heat and power)
+  setCpuFrequencyMhz(80);
   Serial.begin(115200);
 
   pixels.begin();
@@ -182,6 +184,7 @@ void setup() {
 void loop() {
   dnsServer.processNextRequest();
   server.handleClient();
+  delay(2);
 }
 
 void handleRoot() {
@@ -202,7 +205,7 @@ void handleEvaluate() {
   
   if (!noGlucoseChecked && glucose < 60) {
     status = "MIMIC";
-    pixels.setPixelColor(0, pixels.Color(40, 20, 0)); 
+    pixels.setPixelColor(0, pixels.Color(30, 15, 0)); 
     pixels.show();
   } else {
     int cpssTotal = face + arm + speech;
@@ -210,11 +213,11 @@ void handleEvaluate() {
     
     if (cpssTotal >= 2 || (cpssTotal >= 1 && advancedMarkers >= 1)) {
       status = "CRITICAL";
-      pixels.setPixelColor(0, pixels.Color(255, 0, 0)); 
+      pixels.setPixelColor(0, pixels.Color(60, 0, 0)); 
       pixels.show();
     } else {
       status = "NORMAL";
-      pixels.setPixelColor(0, pixels.Color(0, 40, 0)); 
+      pixels.setPixelColor(0, pixels.Color(0, 30, 0)); 
       pixels.show();
     }
   }
